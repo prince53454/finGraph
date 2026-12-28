@@ -2,7 +2,8 @@ fastapi
 uvicorn
 pydantic
 joblib
-scikit-learn
+# Match the scikit-learn version used to serialize the committed Random Forest.
+scikit-learn==1.6.1
 xgboost
 torch
 torch-geometric
