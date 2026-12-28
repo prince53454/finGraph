@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useState } from "react";
-import { Activity, ArrowDownRight, ArrowUpRight, Bell, CheckCircle2, ChevronDown, CircleHelp, Clock3, Database, FileJson2, Fingerprint, Gauge, Github, LayoutDashboard, Menu, Network, RefreshCw, Search, ShieldAlert, ShieldCheck, SlidersHorizontal, Sparkles, X } from "lucide-react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { Activity, ArrowUpRight, Bell, CheckCircle2, ChevronDown, CircleHelp, Clock3, Database, FileJson2, Fingerprint, Gauge, LayoutDashboard, Menu, Network, RefreshCw, Search, ShieldAlert, ShieldCheck, SlidersHorizontal, Sparkles, X } from "lucide-react";
 
 const API_URL = (import.meta.env.VITE_API_URL || "https://fingraph-l1qv.onrender.com").replace(/\/$/, "");
 type Health = { status?: string; models_loaded?: Record<string, boolean> };
@@ -33,7 +33,7 @@ export default function App() {
 
   const loadedModels = useMemo(() => Object.entries(health?.models_loaded || {}).filter(([,v]) => v).map(([k]) => k), [health]);
 
-  async function runPrediction(e: React.FormEvent) {
+  async function runPrediction(e: FormEvent) {
     e.preventDefault(); setError(""); setPrediction(null);
     const values = featureText.split(/[\s,]+/).filter(Boolean).map(Number);
     if (!txId.trim()) { setError("Enter a transaction ID."); return; }
