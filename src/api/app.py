@@ -56,10 +56,12 @@ def health():
         "model_ready": inference_service.is_ready,
         "model_name": "FinGraph AI Random Forest",
         "models_loaded": {
-            "scaler": inference_service.scaler_artifact_present,
             "logistic_regression": False,
             "random_forest": inference_service.is_ready,
             "xgboost": False,
+        },
+        "artifacts_present": {
+            "feature_scaler": inference_service.scaler_artifact_present,
         },
         "feature_count": len(inference_service.feature_indices) if inference_service.feature_indices is not None else 0,
         "input_feature_count": 168,
