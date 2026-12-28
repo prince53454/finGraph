@@ -31,7 +31,7 @@ export default function App() {
   }
   useEffect(() => { void checkHealth(); }, []);
 
-  const loadedModels = useMemo(() => Object.entries(health?.models_loaded || {}).filter(([,v]) => v).map(([k]) => k), [health]);
+  const loadedModels = useMemo(() => Object.entries(health?.models_loaded || {}).filter(([k,v]) => k === "random_forest" && v).map(([k]) => k), [health]);
 
   async function runPrediction(e: FormEvent) {
     e.preventDefault(); setError(""); setPrediction(null);
