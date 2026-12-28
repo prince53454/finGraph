@@ -4,7 +4,7 @@ import { Activity, ArrowUpRight, Bell, CheckCircle2, ChevronDown, CircleHelp, Cl
 const API_URL = (import.meta.env.VITE_API_URL || "https://fingraph-l1qv.onrender.com").replace(/\/$/, "");
 type Health = { status?: string; models_loaded?: Record<string, boolean> };
 type Prediction = { risk_score: number; predicted_class: number; model_version?: string };
-const modelOptions = ["Random Forest", "Logistic Regression", "XGBoost"];
+const modelOptions = ["Random Forest"];
 
 export default function App() {
   const [health, setHealth] = useState<Health | null>(null);
@@ -76,7 +76,7 @@ export default function App() {
 
         <section className="metric-grid">
           <div className="metric-card"><div className="metric-head"><span>API STATUS</span><Activity size={17}/></div><div className="metric-value">{healthLoading ? "Checking" : health && !healthError ? "Operational" : "Offline"}</div><div className="metric-foot"><span className={health && !healthError ? "green-text" : "red-text"}>{health && !healthError ? "● Connected to backend" : "● Backend connection issue"}</span></div></div>
-          <div className="metric-card"><div className="metric-head"><span>MODELS AVAILABLE</span><Gauge size={17}/></div><div className="metric-value">{loadedModels.length}<small> / 3</small></div><div className="metric-foot">Reported by inference API</div></div>
+          <div className="metric-card"><div className="metric-head"><span>MODELS AVAILABLE</span><Gauge size={17}/></div><div className="metric-value">{loadedModels.length}<small> / 1</small></div><div className="metric-foot">Reported by inference API</div></div>
           <div className="metric-card"><div className="metric-head"><span>ANALYSES THIS SESSION</span><Fingerprint size={17}/></div><div className="metric-value">{history.length.toString().padStart(2,"0")}</div><div className="metric-foot">Local session history</div></div>
           <div className="metric-card"><div className="metric-head"><span>DETECTION WORKFLOW</span><ShieldCheck size={17}/></div><div className="metric-value">168 <small>features</small></div><div className="metric-foot">Input vector · 90 selected by model pipeline</div></div>
         </section>
@@ -106,7 +106,7 @@ export default function App() {
 
         <div className="lower-grid">
           <section className="panel" id="history"><div className="panel-title"><div className="panel-icon"><Clock3 size={17}/></div><div><b>Recent investigations</b><small>Predictions from this browser session</small></div><span className="count">{history.length}</span></div>{history.length ? <div className="history-list">{history.map((item,i)=><div className="history-row" key={item.id+i}><div className="history-symbol"><Fingerprint size={16}/></div><div className="history-main"><b>{item.id}</b><small>{item.time} · {item.label}</small></div><div className="history-score">{(item.score*100).toFixed(1)}%</div><div className={item.score >= .5 ? "risk-dot high-dot" : "risk-dot"}/></div>)}</div> : <div className="empty-history">Your completed investigations will appear here.</div>}</section>
-          <section className="panel"><div className="panel-title"><div className="panel-icon"><Database size={17}/></div><div><b>Model availability</b><small>Live response from backend health check</small></div></div><div className="model-list">{modelOptions.map((m,i)=>{const key=["logistic_regression","random_forest","xgboost"][i];const active=!!health?.models_loaded?.[key];return <div className="model-row" key={m}><div className="model-symbol">{i===0?"LR":i===1?"RF":"XG"}</div><div className="model-name"><b>{m}</b><small>{active?"Loaded in API process":"Not reported as loaded"}</small></div><span className={active?"model-state ready":"model-state"}>{active?"READY":"UNAVAILABLE"}</span></div>})}</div></section>
+          <section className="panel"><div className="panel-title"><div className="panel-icon"><Database size={17}/></div><div><b>Model availability</b><small>Live response from backend health check</small></div></div><div className="model-list">{modelOptions.map((m,i)=>{const key="random_forest";const active=!!health?.models_loaded?.[key];return <div className="model-row" key={m}><div className="model-symbol">{"RF"}</div><div className="model-name"><b>{m}</b><small>{active?"Loaded in API process":"Final model artifact not available"}</small></div><span className={active?"model-state ready":"model-state"}>{active?"READY":"UNAVAILABLE"}</span></div>})}</div></section>
         </div>
         <footer><div><span className="footer-mark"><Network size={14}/></span> FinGraph AI <span className="footer-muted">· Research interface</span></div><div>Model outputs require independent validation before operational use.</div></footer>
       </div>
