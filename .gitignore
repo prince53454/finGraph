@@ -1,0 +1,15 @@
+# Caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Block large raw transactional CSV datasets
+*.csv
+/elliptic_bitcoin_dataset/
+
+# Block secure credentials
+.env
+.env.local
+.env.*
